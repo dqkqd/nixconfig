@@ -72,6 +72,8 @@
     # agents tools
     tree
     jq
+
+    foliate
   ];
 
   catppuccin = {
