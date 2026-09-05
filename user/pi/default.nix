@@ -14,9 +14,14 @@
     hash = "sha256-bvdJjLudTd9YQF8ip30jIvi6MY3MAcw5GXVONx1DLuQ=";
   };
 in {
-  home.packages = [
-    pi
-  ];
+  home.packages =
+    [
+      pi
+    ]
+    ++ (with pkgs; [
+      # require for web search skill
+      nodejs
+    ]);
 
   sops.secrets.opencode_api_key = {};
   sops.secrets.exa_api_key = {};
