@@ -144,6 +144,14 @@
     };
   };
 
+  xdg.configFile = {
+    ".cabal/config" = {
+      # https://cabal.readthedocs.io/en/3.4/nix-integration.html
+      text = "nix: True";
+      force = true;
+    };
+  };
+
   sops = {
     age.keyFile = "/var/lib/sops-nix/keys.txt";
     defaultSopsFile = ../secrets/secrets.yaml;
