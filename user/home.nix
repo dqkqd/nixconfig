@@ -61,7 +61,7 @@
       ankiAddons.passfail2
       ankiAddons.review-heatmap
       ankiAddons.anki-connect
-      ankiAddons.local-audio-yomichan
+      # ankiAddons.local-audio-yomichan
     ])
     mpv
 
