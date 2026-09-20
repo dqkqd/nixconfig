@@ -74,6 +74,8 @@
     jq
 
     foliate
+
+    imagemagick
   ];
 
   catppuccin = {
