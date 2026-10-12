@@ -84,6 +84,7 @@
     firefox.enable = false;
   };
 
+  programs.zathura.enable = true;
   programs.dbeaver.enable = true;
   programs.yazi.enable = true;
   programs.eza.enable = true;
