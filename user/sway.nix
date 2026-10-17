@@ -32,6 +32,11 @@
           bg = "#eff1f5 solid_color";
         };
       };
+      input = {
+        "type:touchpad" = {
+          tap = "enabled";
+        };
+      };
       colors = {
         background = "#eff1f5";
         focused = {
