@@ -9,6 +9,7 @@
     ./firefox.nix
     ./gh.nix
     ./git.nix
+    ./opencode.nix
     ./pi
     ./sway.nix
     ./tmux.nix
