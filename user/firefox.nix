@@ -48,6 +48,9 @@
     profiles.default = {
       settings = {
         "browser.startup.page" = 3;
+        "sidebar.revamp" = true;
+        "sidebar.verticalTabs" = true;
+        "sidebar.visibility" = "expand-on-hover";
       };
       search = {
         force = true;
