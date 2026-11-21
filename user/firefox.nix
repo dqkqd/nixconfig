@@ -48,6 +48,8 @@
     profiles.default = {
       settings = {
         "browser.startup.page" = 3;
+        "browser.compactmode.show" = true;
+        "browser.uidensity" = 1;
         "sidebar.revamp" = true;
         "sidebar.verticalTabs" = true;
         "sidebar.visibility" = "expand-on-hover";
