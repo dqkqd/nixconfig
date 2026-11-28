@@ -24,9 +24,11 @@ in {
     ]);
 
   sops.secrets.opencode_api_key = {};
+  sops.secrets.openrouter_api_key = {};
   sops.secrets.exa_api_key = {};
   programs.zsh.initContent = ''
     export OPENCODE_API_KEY="$(cat ${config.sops.secrets.opencode_api_key.path})"
+    export OPENROUTER_API_KEY="$(cat ${config.sops.secrets.openrouter_api_key.path})"
     export EXA_API_KEY="$(cat ${config.sops.secrets.exa_api_key.path})"
     export PI_SKIP_VERSION_CHECK=1
   '';
