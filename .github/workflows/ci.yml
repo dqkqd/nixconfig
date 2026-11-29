@@ -1,16 +1,13 @@
 name: CI
-
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
-
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   fmt:
     name: Check formatting
@@ -24,12 +21,11 @@ jobs:
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
+            accept-flake-config = true
       - &nix-cache
         uses: DeterminateSystems/magic-nix-cache-action@v15
-
       - name: fmt
         run: nix-shell shell.nix --run "treefmt --ci"
-
   lint:
     name: lint
     runs-on: ubuntu-latest
@@ -40,7 +36,6 @@ jobs:
       - *nix-cache
       - name: lint
         run: nix-shell shell.nix --run "npm ci && just lint"
-
   flake-check:
     name: flake check
     runs-on: ubuntu-latest
@@ -51,3 +46,13 @@ jobs:
       - *nix-cache
       - name: flake check
         run: nix flake check --all-systems --show-trace
+  build:
+    name: build system
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *install-nix
+      - *nix-cache
+      - name: build
+        run: nix build .#nixosConfigurations.legend.config.system.build.toplevel --no-link --print-out-paths --show-trace
