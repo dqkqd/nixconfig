@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Asia/Tokyo",
+  "enabledManagers": ["nix", "npm", "github-actions"],
+  "packageRules": [
+    {
+      "matchManagers": ["nix"],
+      "schedule": ["before 6am on saturday"],
+      "groupName": "nix flake inputs"
+    }
+  ]
+}
