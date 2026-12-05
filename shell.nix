@@ -13,14 +13,12 @@ pkgs.mkShellNoCC {
     # existing
     tombi
     vscode-langservers-extracted
-    prettierd
     jq
 
     # formatting
     alejandra
     treefmt
     biome
-    prettier
     stylua
     taplo
     shfmt

@@ -8,12 +8,17 @@ includes = ["*.nix"]
 [formatter.biome]
 command = "biome"
 options = ["format", "--write"]
-includes = ["*.css", "*.json", "*.jsonc", "*.js", "*.ts", "*.mjs"]
-
-[formatter.prettier]
-command = "prettier"
-options = ["--write"]
-includes = ["*.md", "*.yaml", "*.yml"]
+includes = [
+  "*.css",
+  "*.json",
+  "*.jsonc",
+  "*.js",
+  "*.ts",
+  "*.mjs",
+  "*.md",
+  "*.yaml",
+  "*.yml",
+]
 
 [formatter.toml]
 command = "taplo"
