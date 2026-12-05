@@ -77,6 +77,8 @@
     foliate
 
     imagemagick
+
+    discord
   ];
 
   catppuccin = {
@@ -114,7 +116,6 @@
     enable = true;
     nix-direnv.enable = true;
   };
-  programs.discord.enable = true;
   programs.starship = {
     enable = true;
     presets = ["nerd-font-symbols"];
