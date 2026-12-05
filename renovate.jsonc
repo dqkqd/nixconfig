@@ -3,6 +3,12 @@
   "extends": ["config:recommended"],
   "timezone": "Asia/Tokyo",
   "enabledManagers": ["nix", "npm", "github-actions"],
+  "nix": {
+    "enabled": true
+  },
+  "lockFileMaintenance": {
+    "enabled": true
+  },
   "packageRules": [
     {
       "matchManagers": ["nix"],
