@@ -1,10 +1,10 @@
 {
   pkgs ? let
     lock = builtins.fromJSON (builtins.readFile ./flake.lock);
-    nixpkgsLocked = lock.nodes.nixpkgs.locked;
+    nixpkgsLocked = lock.nodes.${lock.nodes.root.inputs.nixpkgs}.locked;
   in
     import (builtins.fetchTarball {
-      inherit (nixpkgsLocked) url;
+      url = "https://github.com/NixOS/nixpkgs/archive/${nixpkgsLocked.rev}.tar.gz";
       sha256 = nixpkgsLocked.narHash;
     }) {},
 }:
@@ -13,14 +13,12 @@ pkgs.mkShellNoCC {
     # existing
     tombi
     vscode-langservers-extracted
-    prettierd
     jq
 
     # formatting
     alejandra
     treefmt
     biome
-    prettier
     stylua
     taplo
     shfmt
@@ -38,8 +36,6 @@ pkgs.mkShellNoCC {
     eslint
     # local ci testing
     act
-
-    typescript-go
 
     just
   ];
