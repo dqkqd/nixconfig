@@ -6,6 +6,7 @@
   programs.swaylock.enable = true;
   # https://nixos.wiki/wiki/Sway#Cursor_is_too_tiny_on_HiDPI_displays
   home.pointerCursor = {
+    enable = true;
     name = "Adwaita";
     package = pkgs.adwaita-icon-theme;
     gtk.enable = true;
